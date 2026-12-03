@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: medicitas
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MEDICITAS_THYMELEAF_CACHE
+        value: "true"
+      - key: MEDICITAS_DB_URL
+        sync: false
+      - key: MEDICITAS_DB_USER
+        sync: false
+      - key: MEDICITAS_DB_PASSWORD
+        sync: false

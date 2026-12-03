@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="sidebar" th:fragment="sidebar(active)">
+  <a class="brand" th:href="@{/dashboard}"><span class="brand-mark">✚</span><span><strong>MediCitas</strong><small>Gestión Clínica</small></span></a>
+  <div class="nav-caption">MENÚ PRINCIPAL</div>
+  <nav class="main-nav">
+    <a th:classappend="${active == 'dashboard'} ? ' active'" th:href="@{/dashboard}"><span class="nav-icon">▦</span>Dashboard</a>
+    <a th:classappend="${active == 'pacientes'} ? ' active'" th:href="@{/pacientes}"><span class="nav-icon">♧</span>Pacientes</a>
+    <a th:classappend="${active == 'medicos'} ? ' active'" th:href="@{/medicos}"><span class="nav-icon">⚕</span>Médicos</a>
+    <a th:classappend="${active == 'especialidades'} ? ' active'" th:href="@{/especialidades}"><span class="nav-icon">✚</span>Especialidades</a>
+    <a th:classappend="${active == 'reservar'} ? ' active'" th:href="@{/reservar-cita}"><span class="nav-icon">▣</span>Reservar cita</a>
+    <a th:classappend="${active == 'citas'} ? ' active'" th:href="@{/citas}"><span class="nav-icon">▤</span>Gestión de citas</a>
+  </nav>
+  <div class="sidebar-foot"><span class="online-dot"></span> MediCitas <span class="muted">v1.0</span></div>
+</aside>
+<header class="topbar" th:fragment="topbar">
+  <div><span class="topbar-label">PORTAL CLÍNICO</span><span class="topbar-separator">•</span><span>Sede principal</span></div>
+  <div class="topbar-right"><span class="status-pill"><span class="online-dot"></span> Sistema activo</span><span class="avatar">MC</span><span class="user-label"><strong>Administración</strong><small>Panel de gestión</small></span></div>
+</header>
+<div class="flash flash-success" th:fragment="flash" th:if="${mensaje}" th:text="${mensaje}"></div>
+</body>
+</html>
